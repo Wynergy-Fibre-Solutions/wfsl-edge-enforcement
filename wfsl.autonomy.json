@@ -1,26 +1,24 @@
 {
   "schema": "wfsl.autonomy.v1",
   "repository": "wfsl-edge-enforcement",
-  "mode": "edge",
+  "mode": "edge-verification",
 
   "requirements": {
-    "deterministicExecution": true,
-    "edgeEnforcement": true,
-    "noNetworkDependency": true,
-    "singleEntryCommand": "npm run edge-check"
+    "signedVerdictRequired": true,
+    "publicKeyVerification": true,
+    "singleEntryCommand": "npm run autonomy"
   },
 
   "proofs": [
     {
-      "name": "edge-enforcement",
+      "name": "signed-verdict-allow",
+      "command": "node edge-check.mjs",
       "expects": {
         "validRun": {
           "exitCode": 0,
-          "contains": ["ENTITLED:"]
-        },
-        "revokedRun": {
-          "exitCode": 1,
-          "contains": ["NOT ENTITLED"]
+          "contains": [
+            "ENTITLED: signature valid and decision ALLOW"
+          ]
         }
       }
     }

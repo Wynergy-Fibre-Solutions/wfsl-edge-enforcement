@@ -1,34 +1,54 @@
 /**
- * WFSL Edge Enforcement — v1
- *
- * Simulated edge worker logic.
- * Enforces ENTITLED / NOT ENTITLED deterministically.
+ * WFSL Edge Enforcement — Signed Verdict Verification
  */
 
+import fs from "fs";
 import crypto from "crypto";
+import path from "path";
 
-const args = process.argv.slice(2);
-const isLocal = args.includes("--local");
-const isRevoked = args.includes("--revoked");
+const ROOT = process.cwd();
+const VERDICT = path.join(ROOT, "verdict.json");
+const PUB_KEY = path.join(ROOT, "signing.public.key");
 
-if (!isLocal) {
-  console.log("EDGE FAILED: non-local execution not allowed in v1");
+function fail(msg) {
+  console.log("NOT ENTITLED:", msg);
   process.exit(1);
 }
 
-if (isRevoked) {
-  console.log("NOT ENTITLED");
-  process.exit(1);
+function ok(msg) {
+  console.log("ENTITLED:", msg);
+  process.exit(0);
 }
 
-/* deterministic edge token */
-const payload = JSON.stringify({
-  subject: "edge-test",
-  scope: "wfsl-core",
-  issuedAt: "2026-01-17T15:50:00Z"
-});
+if (!fs.existsSync(VERDICT)) {
+  fail("verdict missing");
+}
 
-const hash = crypto.createHash("sha256").update(payload).digest("hex");
+if (!fs.existsSync(PUB_KEY)) {
+  fail("public key missing");
+}
 
-console.log(`ENTITLED:${hash}`);
-process.exit(0);
+const verdict = JSON.parse(fs.readFileSync(VERDICT, "utf8"));
+
+if (!verdict.hash || !verdict.signature) {
+  fail("verdict not signed");
+}
+
+const pub = crypto.createPublicKey(fs.readFileSync(PUB_KEY));
+
+const valid = crypto.verify(
+  null,
+  Buffer.from(verdict.hash, "utf8"),
+  pub,
+  Buffer.from(verdict.signature, "base64")
+);
+
+if (!valid) {
+  fail("signature invalid");
+}
+
+if (verdict.decision !== "ALLOW") {
+  fail("decision denied");
+}
+
+ok("signature valid and decision ALLOW");
