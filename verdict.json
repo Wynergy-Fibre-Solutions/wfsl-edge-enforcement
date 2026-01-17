@@ -1,6 +1,6 @@
 {
   "schema": "wfsl.verdict.v2.1",
-  "timestamp": "2026-01-17T16:01:46.449Z",
+  "timestamp": "2026-01-17T16:27:47.335Z",
   "results": {
     "admission": true,
     "verification": true,
@@ -14,7 +14,7 @@
     "licence": "> wfsl-licence-engine@1.0.0 licence-check\n> node licence-check.mjs licence.json\n\nENTITLED:6d73121ff210da2a6400a1b0f7a2abf2d4cb034cc4a4b6cacd33912d438d242c"
   },
   "decision": "ALLOW",
-  "hash": "7111d7fb7e6b776856ebed75403bec61167288f3eb956f010b69dd39d7f00bc3",
-  "signature": "V8QZdKRnuWpwE0DITQ8Ise7ltKbHnJyU/eSFBWeHVKO4l39iDTdEA2OB5M5PgmjgT7f7MwFfK/VCDaETnqQhBA==",
+  "hash": "257b79a36cd4f3eefda12b1c6034f0f5465523cf99f1752ff06fb77d43e22166",
+  "signature": "FyhdTEuEC5MfySvKRwWrk5JjRgOt9WCwQ6eXJyZi1jVmiiZrTTludoulAVSubIy9wz8Yw3QZAoJ9O9Ulgkv1AA==",
   "signatureAlg": "ed25519"
 }

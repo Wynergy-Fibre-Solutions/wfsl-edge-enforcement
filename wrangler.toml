@@ -1,0 +1,9 @@
+name = "wfsl-edge-enforcement"
+main = "src/worker.mjs"
+compatibility_date = "2026-01-01"
+compatibility_flags = ["nodejs_compat"]
+
+[vars]
+WFSL_PUBLIC_KEY = """-----BEGIN PUBLIC KEY-----
+<PASTE THE CONTENTS OF signing.public.key EXACTLY>
+-----END PUBLIC KEY-----"""

@@ -1,20 +1,13 @@
 {
   "name": "wfsl-edge-enforcement",
-  "version": "1.0.0",
-  "description": "WFSL Edge Enforcement — entitlement and revocation enforcement at the edge.",
+  "version": "1.1.0",
   "private": true,
   "type": "module",
   "scripts": {
-    "edge-check": "node edge-check.mjs",
-    "autonomy": "node wfsl-autonomy.mjs"
+    "autonomy": "node wfsl-autonomy.mjs",
+    "dev": "wrangler dev"
   },
-  "keywords": [
-    "wfsl",
-    "edge",
-    "enforcement",
-    "licence",
-    "telecom"
-  ],
-  "author": "WFSL",
-  "license": "UNLICENSED"
+  "devDependencies": {
+    "wrangler": "^4.59.2"
+  }
 }
