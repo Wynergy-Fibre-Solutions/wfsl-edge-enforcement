@@ -1,0 +1,28 @@
+{
+  "schema": "wfsl.autonomy.v1",
+  "repository": "wfsl-edge-enforcement",
+  "mode": "edge",
+
+  "requirements": {
+    "deterministicExecution": true,
+    "edgeEnforcement": true,
+    "noNetworkDependency": true,
+    "singleEntryCommand": "npm run edge-check"
+  },
+
+  "proofs": [
+    {
+      "name": "edge-enforcement",
+      "expects": {
+        "validRun": {
+          "exitCode": 0,
+          "contains": ["ENTITLED:"]
+        },
+        "revokedRun": {
+          "exitCode": 1,
+          "contains": ["NOT ENTITLED"]
+        }
+      }
+    }
+  ]
+}
